@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.itechchoice/primen",
+  "title": "Prime-N",
+  "description": "Governed memory for AI work: save, version, find and resume notes, documents and decisions.",
+  "version": "0.1.0",
+  "websiteUrl": "https://primen.alphabitcore.io/en/",
+  "repository": {
+    "url": "https://github.com/itechchoice/primen-claude",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://primen.alphabitcore.io/mcp"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+# Publishes server.json to the official MCP Registry as io.github.itechchoice/primen.
+# GitHub OIDC proves the workflow runs in an itechchoice repository; no secret is stored.
+# Run it by hand (Actions → Publish to MCP Registry → Run workflow) after bumping "version" in server.json.
+name: Publish to MCP Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  MCP_PUBLISHER_VERSION: v1.8.23
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: sigstore/cosign-installer@v3
+
+      - name: Download and verify mcp-publisher
+        run: |
+          base="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          file="mcp-publisher_linux_amd64.tar.gz"
+          curl -fsSL -o "$file" "$base/$file"
+          curl -fsSL -o "$file.sigstore.json" "$base/$file.sigstore.json"
+          cosign verify-blob "$file" --bundle "$file.sigstore.json" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}"
+          tar -xzf "$file" mcp-publisher
+          rm -f "$file" "$file.sigstore.json"
+
+      - name: Validate
+        run: ./mcp-publisher validate
+
+      - name: Log in with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish
+        run: ./mcp-publisher publish

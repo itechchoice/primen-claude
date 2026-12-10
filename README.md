@@ -25,3 +25,8 @@ Using claude.ai or the Claude desktop app instead? Add PrimeN under Settings →
 - Support: support@horizonpurpose.com
 
 Developed by Horizon Purpose Sdn. Bhd.
+
+## MCP Registry
+
+`server.json` is PrimeN's entry in the official MCP Registry, `io.github.itechchoice/primen`. To update it, bump `version` and run the
+**Publish to MCP Registry** workflow (Actions tab). It signs in with GitHub OIDC, so no secret is stored.
