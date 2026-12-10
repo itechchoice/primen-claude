@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "primen": {
+      "type": "http",
+      "url": "https://primen.alphabitcore.io/mcp"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "primen",
+  "version": "0.1.0",
+  "description": "Save, version, find and resume your notes, documents and decisions in PrimeN, with full history and review.",
+  "author": {
+    "name": "Horizon Purpose Sdn. Bhd.",
+    "email": "support@horizonpurpose.com",
+    "url": "https://primen.alphabitcore.io"
+  },
+  "homepage": "https://primen.alphabitcore.io/en/",
+  "keywords": ["notes", "documents", "memory", "version history", "mcp"]
+}
