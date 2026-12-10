@@ -12,7 +12,7 @@
       "name": "primen",
       "source": "./plugins/primen",
       "description": "Save, version, find and resume your notes, documents and decisions in PrimeN, with full history and review.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "productivity",
       "homepage": "https://primen.alphabitcore.io/en/"
     }

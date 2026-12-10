@@ -1,3 +1,5 @@
+<img src="assets/primen-icon.png" alt="PrimeN logo" width="96">
+
 # PrimeN for Claude Code
 
 PrimeN keeps the notes, documents, files and decisions you work on with an AI assistant in one governed place, with full history:
